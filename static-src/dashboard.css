@@ -290,3 +290,11 @@
 .dash-nav-item.dash-nav-disabled:hover,.dash-nav a.dash-nav-item:not([href="/podcast"]):hover{color:#c4d2df;background:transparent}
 .dash-nav-soon,.dash-nav a.dash-nav-item:not([href="/podcast"])::after{margin-inline-start:auto;white-space:nowrap;font-size:10px;font-weight:400;color:#d4dfe8;background:#ffffff14;border-radius:5px;padding:3px 6px}
 .dash-nav a.dash-nav-item:not([href="/podcast"])::after{content:"به زودی"}
+
+/* Listening-first shell: no side navigation or menu. */
+.dash-frame>.dash-sidebar,.dash-frame>.dash-screen,.dash-topbar:not(.dash-simple-topbar){display:none!important}
+.dash-simple-topbar{min-height:74px;padding:12px clamp(16px,4vw,48px);gap:16px;justify-content:space-between}
+.dash-back-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:12px;background:#234264;color:#fff;font-size:14px;font-weight:700;line-height:1.55;white-space:nowrap;box-shadow:0 2px 6px #23426426;transition:background .15s}
+.dash-back-link:hover{background:#18324e;color:#fff}.dash-back-link:focus-visible{outline:3px solid #8dc83c;outline-offset:3px}
+.dash-back-icon{transform:rotate(180deg);flex:none}.dash-top-brand{display:flex;align-items:center;justify-content:center;min-width:0}.dash-top-brand .dash-wordmark{width:128px;max-width:100%;height:auto;background:#224062;border-radius:8px;padding:6px 10px}
+@media(max-width:480px){.dash-simple-topbar{min-height:66px;padding:10px 12px;gap:8px}.dash-back-link{font-size:12px;padding:9px 11px;gap:5px}.dash-back-icon{width:17px;height:17px}.dash-top-brand .dash-wordmark{width:96px}}

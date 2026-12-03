@@ -7,17 +7,6 @@ import {useSite,ToolCard,EpisodeCard} from './site-provider';
 import {cleanTitle,type Category} from '@/lib/site-data';
 
 type IconComponent=typeof Home;
-type NavItem={name:string;href:string;icon:IconComponent};
-const NAV:NavItem[]=[
- {name:'پادکست',href:'/podcast',icon:Headphones},
- {name:'ابزارها',href:'/tools',icon:BriefcaseBusiness},
- {name:'مشکلات متداول',href:'/problems',icon:CircleHelp},
- {name:'آموزش‌ها',href:'/education',icon:GraduationCap},
- {name:'منابع',href:'/resources',icon:BookOpen},
- {name:'خدمات',href:'/services',icon:Layers},
- {name:'اپلیکیشن‌ها',href:'/apps',icon:LayoutGrid},
- {name:'تست‌ها',href:'/tests',icon:ClipboardCheck},
-];
 export type ManagerProblem={slug:string;title:string;category:string;domain:Category;icon:IconComponent;firstStep:string;keywords:string};
 export const MANAGER_PROBLEMS:ManagerProblem[]=[
  {slug:'cash-sales',title:'چطور فروش نقدی کسب‌وکارم را بیشتر کنم؟',category:'فروش',domain:'money',icon:TrendingUp,firstStep:'ابتدا فروش نقدی را به تفکیک مشتری، محصول و کانال فروش در چهار هفته اخیر اندازه بگیر؛ بعد گلوگاه را مشخص کن.',keywords:'فروش نقد مشتری نقدی افزایش درآمد'},
@@ -42,43 +31,15 @@ export const MANAGER_PROBLEMS:ManagerProblem[]=[
  {slug:'where-to-start',title:'می‌دانم کسب‌وکارم مشکل دارد؛ از کجا شروع کنم؟',category:'مدیریت',domain:'decisions',icon:CircleHelp,firstStep:'ابتدا یک تصویر یک‌صفحه‌ای از فروش، نقدینگی، مشتریان، افراد و وابستگی‌های کلیدی شرکت تهیه کن.',keywords:'تشخیص مسئله شروع آشفتگی کسب و کار'},
 ];
 const normalize=(t:string)=>t.replace(/[ي]/g,'ی').replace(/[ك]/g,'ک').replace(/\s+/g,' ').trim().toLowerCase();
-const formatDate=(date:Date)=>new Intl.DateTimeFormat('fa-IR-u-ca-persian',{timeZone:'Asia/Tehran',weekday:'long',day:'numeric',month:'long'}).format(date);
-const formatTime=(date:Date)=>new Intl.DateTimeFormat('fa-IR',{timeZone:'Asia/Tehran',hour:'2-digit',minute:'2-digit'}).format(date);
 
 export function DashboardShell({children}:{children:ReactNode}){
  const path=usePathname();
- const [menuOpen,setMenuOpen]=useState(false),[search,setSearch]=useState('');
- const [now,setNow]=useState<Date|null>(null);
- useEffect(()=>{const tick=()=>setNow(new Date());tick();const timer=setInterval(tick,60000);return()=>clearInterval(timer)},[]);
- useEffect(()=>setMenuOpen(false),[path]);
- const submit=(e:React.FormEvent<HTMLFormElement>)=>{e.preventDefault();const q=search.trim();if(q)window.location.assign('/?q='+encodeURIComponent(q));};
- const active=(n:NavItem)=>n.href==='/problems'?(path==='/'||path.startsWith('/problems')):path===n.href||path.startsWith(n.href+'/');
+ const episodePage=path.startsWith('/podcast/');
  return <div className="dash-frame" dir="rtl">
-  <aside className={'dash-sidebar '+(menuOpen?'dash-sidebar-open':'')} aria-label="منوی اصلی">
-    <div className="dash-sidebar-head">
-      <Link href="/" className="dash-brand" aria-label="شیدرلیپ، صفحه اصلی"><img className="dash-wordmark" src="/media/brand-wordmark.png" alt="شیدرلیپ"/></Link>
-      <button type="button" aria-label="بستن منو" className="dash-close-mobile" onClick={()=>setMenuOpen(false)}><X size={20}/></button>
-    </div>
-    <nav className="dash-nav">{NAV.map(n=>{const Icon=n.icon;return n.href==='/podcast'?<Link key={n.href} href={n.href} className={'dash-nav-item '+(active(n)?'dash-nav-active':'')} aria-current={active(n)?'page':undefined}><Icon size={21} strokeWidth={1.8}/><span>{n.name}</span></Link>:<span key={n.href} className="dash-nav-item dash-nav-disabled" aria-disabled="true"><Icon size={21} strokeWidth={1.8}/><span>{n.name}</span><small className="dash-nav-soon">به زودی</small></span>})}</nav>
-    <div className="dash-sidebar-bottom">رهبری کسب‌وکار، در عمل.</div>
-  </aside>
-  {menuOpen&&<button className="dash-screen" onClick={()=>setMenuOpen(false)} aria-label="بستن منو"/>}
   <div className="dash-workspace">
-    <header className="dash-topbar">
-      <div className="dash-search-area">
-        <button type="button" className="dash-mobile-menu" aria-label="باز کردن منو" onClick={()=>setMenuOpen(true)}><Menu size={22}/></button>
-        <form className="dash-search-box" role="search" onSubmit={submit}>
-          <Search size={19} strokeWidth={1.9}/>
-          <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="جست‌وجو در شیدرلیپ..." aria-label="جست‌وجوی مسائل مدیران"/>
-          {search&&<button aria-label="پاک کردن جست‌وجو" type="button" onClick={()=>setSearch('')}><X size={15}/></button>}
-        </form>
-      </div>
-      <div className="dash-utilities">
-       <span className="dash-clock"><CalendarDays size={16}/>{now?formatDate(now)+' | '+formatTime(now):' '}</span>
-       <Link className="dash-tool-icon" href="/about" aria-label="درباره شیدرلیپ"><CircleHelp size={19}/></Link>
-       <Link className="dash-tool-icon" href="/my-tools" aria-label="موارد نشان‌شده"><Bell size={19}/></Link>
-       <Link className="dash-profile" href="/my-tools" aria-label="ابزارهای من"><span>م</span><ChevronDown size={13}/></Link>
-      </div>
+    <header className="dash-topbar dash-simple-topbar">
+      <Link href={episodePage?'/podcast':'/'} className="dash-back-link"><ChevronLeft size={20} className="dash-back-icon"/>{episodePage?'بازگشت به پادکست':'بازگشت به صفحه اصلی'}</Link>
+      <Link href="/" className="dash-top-brand" aria-label="شیدرلیپ، صفحه اصلی"><img className="dash-wordmark" src="/media/brand-wordmark.png" alt="شیدرلیپ"/></Link>
     </header>
     <div className="dash-page-slot">{children}</div>
     <footer className="dash-footer"><span>شیدرلیپ · رهبری کسب‌وکار، در عمل.</span><span><Link href="/about">درباره ما</Link><Link href="/privacy">حریم خصوصی</Link><Link href="/admin">مدیریت سایت</Link></span></footer>
