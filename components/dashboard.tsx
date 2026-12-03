@@ -59,7 +59,7 @@ export function DashboardShell({children}:{children:ReactNode}){
       <Link href="/" className="dash-brand" aria-label="شیدرلیپ، صفحه اصلی"><img className="dash-wordmark" src="/media/brand-wordmark.png" alt="شیدرلیپ"/></Link>
       <button type="button" aria-label="بستن منو" className="dash-close-mobile" onClick={()=>setMenuOpen(false)}><X size={20}/></button>
     </div>
-    <nav className="dash-nav">{NAV.map(n=>{const Icon=n.icon;return <Link key={n.href} href={n.href} className={'dash-nav-item '+(active(n)?'dash-nav-active':'')} aria-current={active(n)?'page':undefined}><Icon size={21} strokeWidth={1.8}/><span>{n.name}</span></Link>})}</nav>
+    <nav className="dash-nav">{NAV.map(n=>{const Icon=n.icon;return n.href==='/podcast'?<Link key={n.href} href={n.href} className={'dash-nav-item '+(active(n)?'dash-nav-active':'')} aria-current={active(n)?'page':undefined}><Icon size={21} strokeWidth={1.8}/><span>{n.name}</span></Link>:<span key={n.href} className="dash-nav-item dash-nav-disabled" aria-disabled="true"><Icon size={21} strokeWidth={1.8}/><span>{n.name}</span><small className="dash-nav-soon">به زودی</small></span>})}</nav>
     <div className="dash-sidebar-bottom">رهبری کسب‌وکار، در عمل.</div>
   </aside>
   {menuOpen&&<button className="dash-screen" onClick={()=>setMenuOpen(false)} aria-label="بستن منو"/>}

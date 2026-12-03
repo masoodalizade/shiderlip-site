@@ -285,3 +285,8 @@
 .dash-sidebar{background:#224062}
 .dash-wordmark{display:block;width:184px;max-width:100%;height:auto;object-fit:contain}
 @media(max-width:790px){.dash-wordmark{width:173px}}
+
+.dash-nav-item.dash-nav-disabled,.dash-nav a.dash-nav-item:not([href="/podcast"]){color:#c4d2df;background:transparent;cursor:default;pointer-events:none;gap:10px}
+.dash-nav-item.dash-nav-disabled:hover,.dash-nav a.dash-nav-item:not([href="/podcast"]):hover{color:#c4d2df;background:transparent}
+.dash-nav-soon,.dash-nav a.dash-nav-item:not([href="/podcast"])::after{margin-inline-start:auto;white-space:nowrap;font-size:10px;font-weight:400;color:#d4dfe8;background:#ffffff14;border-radius:5px;padding:3px 6px}
+.dash-nav a.dash-nav-item:not([href="/podcast"])::after{content:"به زودی"}
